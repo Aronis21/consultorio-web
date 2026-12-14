@@ -5,12 +5,13 @@
 /* 1) VARIABLES: colores y medidas en un solo lugar.
       Si la doctora quiere otro color, solo se cambia aquí. */
 :root {
-  --color-principal: #3f7f74;   /* verde azulado */
-  --color-suave: #e7f1ef;
-  --color-texto: #1f2a2e;
-  --color-gris: #5f6b70;
-  --color-borde: #d5dcde;
-  --color-fondo: #f7f9f9;
+  --color-principal: #5b4a9e;   /* violeta (tonos de la referencia de Aronis) */
+  --color-azul: #4a63b0;        /* azul índigo, para acentos */
+  --color-suave: #eeeaf8;
+  --color-texto: #211e33;
+  --color-gris: #635f78;
+  --color-borde: #dcd7ea;
+  --color-fondo: #f7f6fc;
   --color-pendiente: #c98a2b;
   --color-rechazada: #b5524b;
   --radio: 10px;
@@ -24,7 +25,13 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--color-texto);
   background: var(--color-fondo);
+  /* Ambiente: dos manchas suaves de violeta y azul que quedan fijas al hacer scroll */
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(91, 74, 158, .10), transparent 40%),
+    radial-gradient(circle at 92% 70%, rgba(74, 99, 176, .10), transparent 45%);
+  background-attachment: fixed;
   line-height: 1.6;
+  min-height: 100vh;
 }
 img { max-width: 100%; display: block; }
 a { color: var(--color-principal); }
@@ -40,7 +47,7 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 .5rem; }
 .menu { display: flex; gap: 20px; flex-wrap: wrap; }
 .menu a { color: var(--color-gris); text-decoration: none; }
 .menu a.activo { color: var(--color-texto); font-weight: 600; }
-.menu .deshabilitado { color: #a9b2b5; cursor: not-allowed; }
+.menu .deshabilitado { color: #aaa6bb; cursor: not-allowed; }
 
 /* 4) BOTONES */
 .boton {
@@ -64,7 +71,7 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 .5rem; }
   display: inline-block; font-size: .75rem; padding: 2px 10px; border-radius: 99px;
   background: var(--color-suave); color: var(--color-principal); font-weight: 600;
 }
-.etiqueta.gris { background: #eceeee; color: var(--color-gris); }
+.etiqueta.gris { background: #ecebf1; color: var(--color-gris); }
 
 /* 6) PÁGINA DE INICIO: tarjetas a la izquierda, biografía a la derecha */
 .inicio { display: grid; grid-template-columns: 300px 1fr; gap: 24px; padding: 32px 0; }
@@ -75,7 +82,7 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 .5rem; }
   width: 180px; height: 220px; flex-shrink: 0; border-radius: 90px 90px 12px 12px;
   object-fit: cover; background: var(--color-suave);
 }
-.biografia .titulo { color: var(--color-principal); font-weight: 600; margin-bottom: 8px; }
+.biografia .titulo { color: var(--color-azul); font-weight: 600; margin-bottom: 8px; }
 .biografia .frase { font-style: italic; }
 
 /* 7) PESTAÑAS DE PSICOLOGÍA */
@@ -85,7 +92,7 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 .5rem; }
   border: 1px solid transparent; border-bottom: none; border-radius: 8px 8px 0 0;
 }
 .pestanas a.activa { background: #fff; border-color: var(--color-borde); color: var(--color-texto); font-weight: 600; margin-bottom: -1px; }
-.pestanas .deshabilitado { color: #a9b2b5; cursor: not-allowed; }
+.pestanas .deshabilitado { color: #aaa6bb; cursor: not-allowed; }
 
 /* 8) BLOG CLÁSICO: lista a la izquierda, barra lateral a la derecha */
 .blog { display: grid; grid-template-columns: 1fr 260px; gap: 24px; padding-bottom: 40px; }
@@ -117,7 +124,7 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 .5rem; }
   background: var(--color-suave); color: var(--color-principal);
 }
 .dia.lleno { background: #f5e3e1; color: var(--color-rechazada); cursor: not-allowed; }
-.dia.no-laborable { background: #eceeee; color: #b4bbbd; cursor: not-allowed; }
+.dia.no-laborable { background: #ecebf1; color: #b5b2c3; cursor: not-allowed; }
 .dia.elegido { background: var(--color-principal); color: #fff; font-weight: 700; }
 .dia.vacio { visibility: hidden; }
 .leyenda { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; }
@@ -156,7 +163,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--color-suave
 .cita-mini.pendiente { background: #fbf1e1; border-color: var(--color-pendiente); }
 .cita-mini.aprobada  { background: var(--color-suave); border-color: var(--color-principal); }
 .cita-mini.rechazada { background: #f5e3e1; border-color: var(--color-rechazada); text-decoration: line-through; }
-.bloqueo-mini { background: #eceeee; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; font-size: .82rem; color: var(--color-gris); }
+.bloqueo-mini { background: #ecebf1; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; font-size: .82rem; color: var(--color-gris); }
 .ficha dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; margin: 12px 0; font-size: .92rem; }
 .ficha dt { color: var(--color-gris); }
 .ficha dd { margin: 0; }
