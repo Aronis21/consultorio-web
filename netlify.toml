@@ -1,0 +1,21 @@
+# =====================================================================
+# netlify.toml — Ajustes de publicación en Netlify
+# =====================================================================
+
+[build]
+  publish = "."   # la web está en la carpeta principal, no hay que "compilar" nada
+
+# Encabezados de seguridad para todas las páginas
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"                       # nadie puede meter la web dentro de otra
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# El panel no debe guardarse en caché ni aparecer en buscadores
+[[headers]]
+  for = "/panel/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex"

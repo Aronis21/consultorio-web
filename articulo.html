@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publicación</title>
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="index.html" data-nombre-doctora>Dra. Ana María Benítez</a>
+      <nav class="menu">
+        <a href="index.html">Inicio</a>
+        <a href="psicologia.html" class="activo">Psicología</a>
+        <span class="deshabilitado" title="Próximamente">Medicina y salud</span>
+        <span class="deshabilitado" title="Próximamente">Contacto</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <!-- JavaScript llena este bloque con el artículo -->
+    <article class="articulo" id="articulo">
+      <p class="gris">Cargando…</p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <a data-whatsapp target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+      <span>Instagram · Facebook</span>
+      <a href="privacidad.html">Aviso de privacidad</a>
+      <span data-direccion></span>
+      <span>© <span data-anio></span></span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/articulo.js"></script>
+</body>
+</html>

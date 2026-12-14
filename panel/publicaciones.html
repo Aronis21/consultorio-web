@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Publicaciones · Panel</title>
+  <link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+  <!-- MENÚ DEL PANEL (igual en todas las páginas del panel) -->
+  <header class="cabecera">
+    <div class="contenedor">
+      <span class="logo">Panel · <span data-nombre-doctora></span></span>
+      <nav class="menu">
+        <a href="index.html">Agenda</a>
+        <a href="pacientes.html">Pacientes</a>
+        <a href="horario.html">Horario</a>
+        <a href="bloqueos.html">Bloqueos</a>
+        <a href="publicaciones.html" class="activo">Publicaciones</a>
+        <a href="#" id="salir">Salir</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor panel">
+    <section>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h1>Publicaciones</h1>
+        <button class="boton principal" id="nueva">+ Nueva publicación</button>
+      </div>
+      <table class="tabla">
+        <thead><tr><th>Fecha</th><th>Título</th><th>Tipo</th><th>Estado</th><th></th></tr></thead>
+        <tbody id="lista-publicaciones"></tbody>
+      </table>
+    </section>
+
+    <!-- Formulario para crear o editar -->
+    <form class="tarjeta" id="form-publicacion">
+      <h2 id="titulo-form">Nueva publicación</h2>
+      <label for="titulo">Título</label><input id="titulo" required>
+      <label for="tipo" style="margin-top:10px">Tipo</label>
+      <select id="tipo"><option value="articulo">Artículo</option><option value="frase">Frase</option></select>
+      <label for="categoria" style="margin-top:10px">Categoría</label><input id="categoria" placeholder="Ansiedad, Familia…">
+      <label for="resumen" style="margin-top:10px">Resumen (1 o 2 líneas)</label><textarea id="resumen" style="min-height:60px"></textarea>
+      <label for="contenido" style="margin-top:10px">Contenido (deja una línea en blanco entre párrafos)</label><textarea id="contenido" style="min-height:180px"></textarea>
+      <label for="imagen" style="margin-top:10px">Imagen (opcional)</label><input id="imagen" type="file" accept="image/*">
+      <label class="casilla" style="margin-top:10px"><input type="checkbox" id="destacado"> Destacada</label>
+      <label class="casilla"><input type="checkbox" id="publicada"> Publicada (visible en la web)</label>
+      <div class="botones">
+        <button class="boton principal">Guardar</button>
+        <button type="button" class="boton peligro oculto" id="borrar">Borrar</button>
+      </div>
+      <div id="mensaje-publicacion"></div>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/demo.js"></script>
+  <script src="../js/comun.js"></script>
+  <script src="../js/panel/sesion.js"></script>
+  <script src="../js/panel/publicaciones-panel.js"></script>
+</body>
+</html>

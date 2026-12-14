@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publicaciones · Psicología</title>
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="index.html" data-nombre-doctora>Dra. Ana María Benítez</a>
+      <nav class="menu">
+        <a href="index.html">Inicio</a>
+        <a href="psicologia.html" class="activo">Psicología</a>
+        <span class="deshabilitado" title="Próximamente">Medicina y salud</span>
+        <span class="deshabilitado" title="Próximamente">Contacto</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- PESTAÑAS de la sección Psicología -->
+    <nav class="pestanas">
+      <a href="psicologia.html" class="activa">Publicaciones</a>
+      <a href="citas.html">Citas</a>
+      <span class="deshabilitado" title="Próximamente">Talleres y proyectos</span>
+    </nav>
+
+    <div class="blog">
+      <!-- COLUMNA PRINCIPAL -->
+      <section>
+        <!-- Aquí JavaScript pone la publicación destacada -->
+        <div id="destacado"></div>
+
+        <!-- Botones para filtrar por tipo -->
+        <div class="filtros">
+          <span class="gris">Filtrar:</span>
+          <button class="filtro activo" data-tipo="todo">Todo</button>
+          <button class="filtro" data-tipo="articulo">Artículos</button>
+          <button class="filtro" data-tipo="frase">Frases</button>
+        </div>
+
+        <!-- Aquí JavaScript pone la lista de entradas -->
+        <div id="lista"><p class="gris">Cargando publicaciones…</p></div>
+      </section>
+
+      <!-- BARRA LATERAL -->
+      <aside class="lateral">
+        <div class="tarjeta">
+          <h3>Categorías</h3>
+          <ul id="categorias"></ul>
+        </div>
+        <div class="tarjeta">
+          <h3>Frase del día</h3>
+          <p class="frase-del-dia" id="frase-del-dia">—</p>
+        </div>
+        <div class="tarjeta resaltada" style="background: var(--color-suave)">
+          <h3>¿Hablamos?</h3>
+          <p class="gris">Agenda tu consulta presencial o virtual.</p>
+          <a class="boton principal" href="citas.html">Agendar cita</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <a data-whatsapp target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+      <span>Instagram · Facebook</span>
+      <a href="privacidad.html">Aviso de privacidad</a>
+      <span data-direccion></span>
+      <span>© <span data-anio></span></span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/publicaciones.js"></script>
+</body>
+</html>

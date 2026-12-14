@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada</title>
+  <link rel="icon" href="/img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="/index.html" data-nombre-doctora>Dra. Ana María Benítez</a>
+      <nav class="menu">
+        <a href="/index.html">Inicio</a>
+        <a href="/psicologia.html">Psicología</a>
+        <span class="deshabilitado" title="Próximamente">Medicina y salud</span>
+        <span class="deshabilitado" title="Próximamente">Contacto</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor error-404">
+    <div class="numero">404</div>
+    <h1>No encontramos esta página</h1>
+    <p class="gris">Puede que la dirección esté mal escrita o que la página ya no exista.</p>
+    <div class="botones" style="justify-content:center">
+      <a class="boton principal" href="/index.html">Ir al inicio</a>
+      <a class="boton" href="/citas.html">Agendar cita</a>
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="pie">
+    <div class="contenedor">
+      <a data-whatsapp target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+      <span>Instagram · Facebook</span>
+      <a href="/privacidad.html">Aviso de privacidad</a>
+      <span data-direccion></span>
+      <span>© <span data-anio></span></span>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS: primero Supabase, luego la configuración y lo común -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/demo.js"></script>
+  <script src="/js/comun.js"></script>
+</body>
+</html>

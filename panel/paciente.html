@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Historia clínica · Panel</title>
+  <link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+  <!-- MENÚ DEL PANEL (igual en todas las páginas del panel) -->
+  <header class="cabecera">
+    <div class="contenedor">
+      <span class="logo">Panel · <span data-nombre-doctora></span></span>
+      <nav class="menu">
+        <a href="index.html">Agenda</a>
+        <a href="pacientes.html" class="activo">Pacientes</a>
+        <a href="horario.html">Horario</a>
+        <a href="bloqueos.html">Bloqueos</a>
+        <a href="publicaciones.html">Publicaciones</a>
+        <a href="#" id="salir">Salir</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <p style="margin-top:20px"><a href="pacientes.html">← Pacientes</a> · <a href="index.html">Agenda</a></p>
+    <h1 id="titulo-historia">Historia clínica</h1>
+    <div class="historia">
+      <!-- Columna izquierda: datos del paciente -->
+      <aside class="tarjeta ficha" id="datos-paciente"><p class="gris">Cargando…</p></aside>
+
+      <!-- Columna derecha: diagnóstico, notas e historial -->
+      <section style="display:flex;flex-direction:column;gap:16px">
+        <form class="tarjeta" id="form-diagnostico">
+          <div class="formulario">
+            <div><label for="diagnostico">Diagnóstico actual</label><textarea id="diagnostico"></textarea></div>
+            <div><label for="plan">Plan / próximos pasos</label><textarea id="plan"></textarea></div>
+          </div>
+          <button class="boton principal" style="margin-top:12px">Guardar diagnóstico y plan</button>
+          <span id="guardado" class="gris"></span>
+        </form>
+
+        <form class="tarjeta" id="form-nota">
+          <label for="texto-nota">Nueva nota de sesión</label>
+          <textarea id="texto-nota" required placeholder="Qué se trabajó en la sesión, observaciones, tareas…"></textarea>
+          <button class="boton principal" style="margin-top:12px">+ Agregar nota</button>
+        </form>
+
+        <div class="tarjeta">
+          <h2>Notas de sesión</h2>
+          <div id="notas"></div>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Historial de citas</h2>
+          <table class="tabla"><tbody id="historial"></tbody></table>
+        </div>
+
+        <p class="aviso-privado">🔒 Visible solo para la doctora.</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/demo.js"></script>
+  <script src="../js/comun.js"></script>
+  <script src="../js/panel/sesion.js"></script>
+  <script src="../js/panel/paciente.js"></script>
+</body>
+</html>

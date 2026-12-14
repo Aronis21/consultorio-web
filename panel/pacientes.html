@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Pacientes · Panel</title>
+  <link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+  <!-- MENÚ DEL PANEL (igual en todas las páginas del panel) -->
+  <header class="cabecera">
+    <div class="contenedor">
+      <span class="logo">Panel · <span data-nombre-doctora></span></span>
+      <nav class="menu">
+        <a href="index.html">Agenda</a>
+        <a href="pacientes.html" class="activo">Pacientes</a>
+        <a href="horario.html">Horario</a>
+        <a href="bloqueos.html">Bloqueos</a>
+        <a href="publicaciones.html">Publicaciones</a>
+        <a href="#" id="salir">Salir</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor" style="padding:24px 16px">
+    <h1>Pacientes</h1>
+    <input id="buscar" placeholder="Buscar por nombre, cédula o código (PSI-0001)" style="max-width:420px;margin-bottom:16px">
+    <table class="tabla">
+      <thead><tr><th>Código</th><th>Nombre</th><th>Cédula</th><th>Teléfono</th><th></th></tr></thead>
+      <tbody id="lista-pacientes"><tr><td colspan="5" class="gris">Cargando…</td></tr></tbody>
+    </table>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/demo.js"></script>
+  <script src="../js/comun.js"></script>
+  <script src="../js/panel/sesion.js"></script>
+  <script src="../js/panel/pacientes.js"></script>
+</body>
+</html>

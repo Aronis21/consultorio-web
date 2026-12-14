@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Horario · Panel</title>
+  <link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+  <!-- MENÚ DEL PANEL (igual en todas las páginas del panel) -->
+  <header class="cabecera">
+    <div class="contenedor">
+      <span class="logo">Panel · <span data-nombre-doctora></span></span>
+      <nav class="menu">
+        <a href="index.html">Agenda</a>
+        <a href="pacientes.html">Pacientes</a>
+        <a href="horario.html" class="activo">Horario</a>
+        <a href="bloqueos.html">Bloqueos</a>
+        <a href="publicaciones.html">Publicaciones</a>
+        <a href="#" id="salir">Salir</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor" style="padding:24px 16px;max-width:720px">
+    <h1>Horario semanal</h1>
+    <p class="gris">Marca los días que atiendes y el horario. Cada cita dura 1 hora. Los pacientes solo verán estas horas.</p>
+    <form class="tarjeta" id="form-horario">
+      <table class="tabla">
+        <thead><tr><th>Día</th><th>Atiende</th><th>Desde</th><th>Hasta</th></tr></thead>
+        <tbody id="filas-horario"></tbody>
+      </table>
+      <button class="boton principal" style="margin-top:16px">Guardar horario</button>
+      <div id="mensaje-horario"></div>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/demo.js"></script>
+  <script src="../js/comun.js"></script>
+  <script src="../js/panel/sesion.js"></script>
+  <script src="../js/panel/horario.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+/* =====================================================================
+   estilos.css — Apariencia de toda la web (pública y panel).
+   ===================================================================== */
+
+/* 1) VARIABLES: colores y medidas en un solo lugar.
+      Si la doctora quiere otro color, solo se cambia aquí. */
+:root {
+  --color-principal: #3f7f74;   /* verde azulado */
+  --color-suave: #e7f1ef;
+  --color-texto: #1f2a2e;
+  --color-gris: #5f6b70;
+  --color-borde: #d5dcde;
+  --color-fondo: #f7f9f9;
+  --color-pendiente: #c98a2b;
+  --color-rechazada: #b5524b;
+  --radio: 10px;
+  --ancho-maximo: 1100px;
+}
+
+/* 2) BASE */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--color-principal); }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5rem; }
+.contenedor { max-width: var(--ancho-maximo); margin: 0 auto; padding: 0 16px; }
+.oculto { display: none !important; }
+.gris { color: var(--color-gris); }
+
+/* 3) MENÚ SUPERIOR */
+.cabecera { background: #fff; border-bottom: 1px solid var(--color-borde); }
+.cabecera .contenedor { display: flex; align-items: center; gap: 24px; min-height: 64px; flex-wrap: wrap; }
+.logo { font-weight: 700; font-size: 1.1rem; color: var(--color-texto); text-decoration: none; margin-right: auto; }
+.menu { display: flex; gap: 20px; flex-wrap: wrap; }
+.menu a { color: var(--color-gris); text-decoration: none; }
+.menu a.activo { color: var(--color-texto); font-weight: 600; }
+.menu .deshabilitado { color: #a9b2b5; cursor: not-allowed; }
+
+/* 4) BOTONES */
+.boton {
+  display: inline-block; padding: 9px 16px; border-radius: 8px;
+  border: 1.5px solid var(--color-principal); background: #fff;
+  color: var(--color-principal); font-weight: 600; text-decoration: none;
+  cursor: pointer; font: inherit; font-weight: 600;
+}
+.boton:hover { background: var(--color-suave); }
+.boton.principal { background: var(--color-principal); color: #fff; }
+.boton.principal:hover { filter: brightness(1.08); }
+.boton.peligro { border-color: var(--color-rechazada); color: var(--color-rechazada); }
+.boton.aviso { border-color: var(--color-pendiente); color: var(--color-pendiente); }
+.boton:disabled { opacity: .45; cursor: not-allowed; }
+
+/* 5) TARJETAS Y ETIQUETAS */
+.tarjeta { background: #fff; border: 1px solid var(--color-borde); border-radius: var(--radio); padding: 20px; }
+.tarjeta.resaltada { border-color: var(--color-principal); }
+.tarjeta.proximamente { border-style: dashed; color: var(--color-gris); }
+.etiqueta {
+  display: inline-block; font-size: .75rem; padding: 2px 10px; border-radius: 99px;
+  background: var(--color-suave); color: var(--color-principal); font-weight: 600;
+}
+.etiqueta.gris { background: #eceeee; color: var(--color-gris); }
+
+/* 6) PÁGINA DE INICIO: tarjetas a la izquierda, biografía a la derecha */
+.inicio { display: grid; grid-template-columns: 300px 1fr; gap: 24px; padding: 32px 0; }
+.inicio .columna { display: flex; flex-direction: column; gap: 16px; }
+.botones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.biografia { display: flex; gap: 24px; align-items: flex-start; }
+.biografia .foto {
+  width: 180px; height: 220px; flex-shrink: 0; border-radius: 90px 90px 12px 12px;
+  object-fit: cover; background: var(--color-suave);
+}
+.biografia .titulo { color: var(--color-principal); font-weight: 600; margin-bottom: 8px; }
+.biografia .frase { font-style: italic; }
+
+/* 7) PESTAÑAS DE PSICOLOGÍA */
+.pestanas { display: flex; gap: 4px; border-bottom: 1px solid var(--color-borde); margin: 24px 0 20px; flex-wrap: wrap; }
+.pestanas a, .pestanas span {
+  padding: 10px 16px; text-decoration: none; color: var(--color-gris);
+  border: 1px solid transparent; border-bottom: none; border-radius: 8px 8px 0 0;
+}
+.pestanas a.activa { background: #fff; border-color: var(--color-borde); color: var(--color-texto); font-weight: 600; margin-bottom: -1px; }
+.pestanas .deshabilitado { color: #a9b2b5; cursor: not-allowed; }
+
+/* 8) BLOG CLÁSICO: lista a la izquierda, barra lateral a la derecha */
+.blog { display: grid; grid-template-columns: 1fr 260px; gap: 24px; padding-bottom: 40px; }
+.destacado { display: grid; grid-template-columns: 280px 1fr; gap: 20px; margin-bottom: 16px; }
+.imagen-entrada { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; background: var(--color-suave); }
+.filtros { display: flex; gap: 8px; align-items: center; margin: 8px 0 12px; flex-wrap: wrap; }
+.filtro { border: 1px solid var(--color-borde); background: #fff; border-radius: 99px; padding: 4px 14px; cursor: pointer; font: inherit; }
+.filtro.activo { background: var(--color-principal); color: #fff; border-color: var(--color-principal); }
+.entrada { display: grid; grid-template-columns: 110px 1fr auto; gap: 14px; align-items: center; margin-bottom: 10px; padding: 12px; }
+.entrada h3 { font-size: 1rem; margin: 0; }
+.entrada .meta { font-size: .85rem; color: var(--color-gris); }
+.lateral { display: flex; flex-direction: column; gap: 16px; }
+.lateral ul { list-style: none; padding: 0; margin: 0; }
+.lateral li button { background: none; border: none; color: var(--color-principal); cursor: pointer; padding: 2px 0; font: inherit; }
+.frase-del-dia { font-style: italic; font-size: 1.05rem; }
+.articulo { max-width: 720px; margin: 32px auto 48px; }
+.articulo .imagen-entrada { margin: 16px 0; }
+
+/* 9) CITAS: calendario y horas */
+.paso { margin-bottom: 20px; }
+.paso h2 { font-size: 1.1rem; }
+.citas { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; padding-bottom: 40px; }
+.calendario-cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.calendario-cabecera button { background: none; border: 1px solid var(--color-borde); border-radius: 6px; padding: 4px 12px; cursor: pointer; font: inherit; }
+.calendario { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.calendario .nombre-dia { text-align: center; font-weight: 600; font-size: .85rem; color: var(--color-gris); }
+.dia {
+  aspect-ratio: 1; border: none; border-radius: 8px; font: inherit; cursor: pointer;
+  background: var(--color-suave); color: var(--color-principal);
+}
+.dia.lleno { background: #f5e3e1; color: var(--color-rechazada); cursor: not-allowed; }
+.dia.no-laborable { background: #eceeee; color: #b4bbbd; cursor: not-allowed; }
+.dia.elegido { background: var(--color-principal); color: #fff; font-weight: 700; }
+.dia.vacio { visibility: hidden; }
+.leyenda { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; }
+.leyenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+.horas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.horas .boton.elegida { background: var(--color-principal); color: #fff; }
+
+/* 10) FORMULARIOS Y CUADROS DE DIÁLOGO */
+dialog { border: none; border-radius: 14px; padding: 24px; width: min(640px, 95vw); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+dialog::backdrop { background: rgba(31,42,46,.45); }
+.formulario { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.formulario .completo { grid-column: 1 / -1; }
+label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
+input, select, textarea {
+  width: 100%; padding: 9px 11px; border: 1px solid var(--color-borde);
+  border-radius: 8px; font: inherit; background: #fff;
+}
+textarea { min-height: 90px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--color-suave); border-color: var(--color-principal); }
+.casilla { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+.casilla input { width: auto; }
+.mensaje { padding: 10px 14px; border-radius: 8px; margin: 12px 0; }
+.mensaje.error { background: #f5e3e1; color: var(--color-rechazada); }
+.mensaje.exito { background: var(--color-suave); color: var(--color-principal); }
+
+/* 11) PIE DE PÁGINA */
+.pie { background: #fff; border-top: 1px solid var(--color-borde); padding: 24px 0; margin-top: 40px; font-size: .9rem; color: var(--color-gris); }
+.pie .contenedor { display: flex; gap: 24px; justify-content: space-between; flex-wrap: wrap; }
+
+/* 12) PANEL DE LA DOCTORA */
+.panel { display: grid; grid-template-columns: 1fr 320px; gap: 20px; padding: 24px 16px; }
+.semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.semana .columna-dia { background: #fff; border: 1px solid var(--color-borde); border-radius: 8px; padding: 8px; min-height: 220px; }
+.semana .columna-dia h3 { font-size: .85rem; }
+.cita-mini { display: block; width: 100%; text-align: left; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; cursor: pointer; font: inherit; font-size: .82rem; border: 1px solid; }
+.cita-mini.pendiente { background: #fbf1e1; border-color: var(--color-pendiente); }
+.cita-mini.aprobada  { background: var(--color-suave); border-color: var(--color-principal); }
+.cita-mini.rechazada { background: #f5e3e1; border-color: var(--color-rechazada); text-decoration: line-through; }
+.bloqueo-mini { background: #eceeee; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; font-size: .82rem; color: var(--color-gris); }
+.ficha dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; margin: 12px 0; font-size: .92rem; }
+.ficha dt { color: var(--color-gris); }
+.ficha dd { margin: 0; }
+.tabla { width: 100%; border-collapse: collapse; background: #fff; }
+.tabla th, .tabla td { text-align: left; padding: 10px; border-bottom: 1px solid var(--color-borde); }
+.tabla th { font-size: .85rem; color: var(--color-gris); }
+.login { max-width: 380px; margin: 80px auto; }
+.historia { display: grid; grid-template-columns: 280px 1fr; gap: 20px; padding: 24px 0; }
+.nota { border-bottom: 1px solid var(--color-borde); padding: 10px 0; white-space: pre-wrap; }
+.aviso-privado { background: #fbf1e1; color: #8a5d17; padding: 8px 14px; border-radius: 8px; font-size: .9rem; }
+
+/* 13) CELULAR: todo en una columna cuando la pantalla es angosta */
+@media (max-width: 800px) {
+  .inicio, .blog, .citas, .panel, .historia, .destacado { grid-template-columns: 1fr; }
+  .biografia { flex-direction: column; }
+  .entrada { grid-template-columns: 80px 1fr; }
+  .entrada .leer { grid-column: 2; }
+  .formulario { grid-template-columns: 1fr; }
+  .semana { grid-template-columns: 1fr; }
+  .semana .columna-dia { min-height: auto; }
+}
+
+/* 14) FRANJA DEL MODO DEMOSTRACIÓN (la pone demo.js) */
+.franja-demo {
+  background: #fbf1e1; color: #8a5d17; text-align: center;
+  padding: 6px 12px; font-size: .85rem; border-bottom: 1px solid #ecd3a6;
+}
+.franja-demo button {
+  margin-left: 8px; background: none; border: 1px solid currentColor; color: inherit;
+  border-radius: 6px; padding: 1px 8px; cursor: pointer; font: inherit;
+}
+
+/* 15) PÁGINAS DE TEXTO (aviso de privacidad, error 404) */
+.texto-legal { max-width: 760px; margin: 32px auto 48px; }
+.texto-legal h2 { font-size: 1.15rem; margin-top: 28px; }
+.texto-legal li { margin-bottom: 6px; }
+.error-404 { text-align: center; padding: 80px 0; }
+.error-404 .numero { font-size: 4rem; font-weight: 700; color: var(--color-principal); }

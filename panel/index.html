@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Agenda · Panel</title>
+  <link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+  <!-- MENÚ DEL PANEL (igual en todas las páginas del panel) -->
+  <header class="cabecera">
+    <div class="contenedor">
+      <span class="logo">Panel · <span data-nombre-doctora></span></span>
+      <nav class="menu">
+        <a href="index.html" class="activo">Agenda</a>
+        <a href="pacientes.html">Pacientes</a>
+        <a href="horario.html">Horario</a>
+        <a href="bloqueos.html">Bloqueos</a>
+        <a href="publicaciones.html">Publicaciones</a>
+        <a href="#" id="salir">Salir</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor panel">
+    <section>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+        <div class="botones" style="margin:0">
+          <button class="boton" id="semana-anterior">‹ Semana anterior</button>
+          <button class="boton" id="semana-actual">Hoy</button>
+          <button class="boton" id="semana-siguiente">Semana siguiente ›</button>
+        </div>
+        <strong id="titulo-semana"></strong>
+      </div>
+      <div class="semana" id="semana"></div>
+      <p class="gris" style="margin-top:12px">
+        <span class="etiqueta" style="background:#fbf1e1;color:var(--color-pendiente)">Pendiente</span>
+        <span class="etiqueta">Aprobada</span>
+        <span class="etiqueta" style="background:#f5e3e1;color:var(--color-rechazada)">Rechazada</span>
+        <span class="etiqueta gris">Bloqueado</span>
+      </p>
+    </section>
+
+    <!-- FICHA DE LA CITA ELEGIDA -->
+    <aside class="tarjeta ficha" id="ficha">
+      <h2>Ficha de la cita</h2>
+      <p class="gris">Toca una cita de la agenda para ver sus datos.</p>
+    </aside>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/demo.js"></script>
+  <script src="../js/comun.js"></script>
+  <script src="../js/panel/sesion.js"></script>
+  <script src="../js/panel/agenda.js"></script>
+</body>
+</html>

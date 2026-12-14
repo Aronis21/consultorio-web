@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agendar cita · Psicología</title>
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="index.html" data-nombre-doctora>Dra. Ana María Benítez</a>
+      <nav class="menu">
+        <a href="index.html">Inicio</a>
+        <a href="psicologia.html" class="activo">Psicología</a>
+        <span class="deshabilitado" title="Próximamente">Medicina y salud</span>
+        <span class="deshabilitado" title="Próximamente">Contacto</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <nav class="pestanas">
+      <a href="psicologia.html">Publicaciones</a>
+      <a href="citas.html" class="activa">Citas</a>
+      <span class="deshabilitado" title="Próximamente">Talleres y proyectos</span>
+    </nav>
+
+    <!-- PASO 1: modalidad -->
+    <div class="paso">
+      <h2>1. ¿Cómo prefieres tu consulta?</h2>
+      <div class="botones" id="modalidades">
+        <button class="boton principal" data-modalidad="presencial">Presencial</button>
+        <button class="boton" data-modalidad="virtual">Virtual</button>
+      </div>
+    </div>
+
+    <div class="citas">
+      <!-- PASO 2: calendario -->
+      <section class="tarjeta">
+        <div class="calendario-cabecera">
+          <button id="mes-anterior" aria-label="Mes anterior">‹</button>
+          <h2 id="titulo-mes" style="margin:0;font-size:1.1rem">2. Elige el día</h2>
+          <button id="mes-siguiente" aria-label="Mes siguiente">›</button>
+        </div>
+        <div class="calendario" id="calendario"></div>
+        <div class="leyenda">
+          <span><i style="background:var(--color-suave);border:1px solid var(--color-principal)"></i>Disponible</span>
+          <span><i style="background:#f5e3e1"></i>Lleno</span>
+          <span><i style="background:#eceeee"></i>No laborable</span>
+          <span><i style="background:var(--color-principal)"></i>Elegido</span>
+        </div>
+      </section>
+
+      <!-- PASO 2b: horas del día elegido -->
+      <section class="tarjeta">
+        <h2 id="titulo-horas" style="font-size:1.1rem">Horarios</h2>
+        <p class="gris" id="ayuda-horas">Primero elige un día en el calendario.</p>
+        <div class="horas" id="horas"></div>
+        <button class="boton principal" id="continuar" disabled style="width:100%">Continuar</button>
+        <p class="gris" style="text-align:center;margin-top:12px">
+          ¿Prefieres hablar primero? <a data-whatsapp target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+        </p>
+      </section>
+    </div>
+
+    <!-- Mensaje final cuando la reserva se guarda -->
+    <div id="exito" class="tarjeta resaltada oculto" style="margin-bottom:40px">
+      <h2>¡Solicitud enviada!</h2>
+      <p id="texto-exito"></p>
+      <p class="gris">Tu cita queda <strong>pendiente</strong> hasta que la doctora la confirme. Te avisaremos por correo.</p>
+      <a class="boton" href="index.html">Volver al inicio</a>
+    </div>
+  </main>
+
+  <!-- PASO 3: cuadro de diálogo con los datos del paciente -->
+  <dialog id="dialogo">
+    <form id="formulario" method="dialog">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <h2 style="margin:0">3. Tus datos</h2>
+        <span class="etiqueta" id="resumen-cita"></span>
+      </div>
+
+      <div class="formulario" style="margin-top:16px">
+        <div><label for="nombre">Nombre completo *</label><input id="nombre" required></div>
+        <div><label for="cedula">Cédula de identidad *</label><input id="cedula" required placeholder="Ej. 1234567"></div>
+        <div><label for="telefono">Teléfono / WhatsApp *</label><input id="telefono" type="tel" required></div>
+        <div><label for="email">Correo electrónico *</label><input id="email" type="email" required></div>
+        <div><label for="nacimiento">Fecha de nacimiento</label><input id="nacimiento" type="date"></div>
+        <div>
+          <label for="sexo">Sexo</label>
+          <select id="sexo">
+            <option value="">Seleccionar</option>
+            <option>Femenino</option>
+            <option>Masculino</option>
+            <option>Prefiero no decirlo</option>
+          </select>
+        </div>
+        <div>
+          <label>¿Es tu primera consulta?</label>
+          <select id="tipo">
+            <option value="primera">Primera vez</option>
+            <option value="seguimiento">Seguimiento</option>
+          </select>
+        </div>
+        <div><label for="referido">Referido por (opcional)</label><input id="referido"></div>
+        <div class="completo"><label for="diagnostico">Diagnóstico previo (opcional)</label><input id="diagnostico"></div>
+        <div class="completo"><label for="motivo">Motivo de consulta *</label><textarea id="motivo" required></textarea></div>
+        <label class="casilla completo">
+          <input type="checkbox" id="privacidad" required>
+          <span>He leído y acepto el <a href="privacidad.html" target="_blank">aviso de privacidad</a>. Mis datos solo los verá la doctora.</span>
+        </label>
+      </div>
+
+      <div id="error-formulario" class="mensaje error oculto"></div>
+
+      <div class="botones" style="justify-content:flex-end;margin-top:16px">
+        <button type="button" class="boton" id="volver">Volver</button>
+        <button type="submit" class="boton principal" id="confirmar">Confirmar cita</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <a data-whatsapp target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+      <span>Instagram · Facebook</span>
+      <a href="privacidad.html">Aviso de privacidad</a>
+      <span data-direccion></span>
+      <span>© <span data-anio></span></span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/citas.js"></script>
+</body>
+</html>

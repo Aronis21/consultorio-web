@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Bloqueos · Panel</title>
+  <link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+  <!-- MENÚ DEL PANEL (igual en todas las páginas del panel) -->
+  <header class="cabecera">
+    <div class="contenedor">
+      <span class="logo">Panel · <span data-nombre-doctora></span></span>
+      <nav class="menu">
+        <a href="index.html">Agenda</a>
+        <a href="pacientes.html">Pacientes</a>
+        <a href="horario.html">Horario</a>
+        <a href="bloqueos.html" class="activo">Bloqueos</a>
+        <a href="publicaciones.html">Publicaciones</a>
+        <a href="#" id="salir">Salir</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor" style="padding:24px 16px;max-width:820px">
+    <h1>Bloquear días u horas</h1>
+    <p class="gris">Úsalo para vacaciones, feriados o compromisos. Si dejas la hora vacía se bloquea el día completo.</p>
+    <form class="tarjeta formulario" id="form-bloqueo">
+      <div><label for="fecha">Fecha</label><input id="fecha" type="date" required></div>
+      <div><label for="hora">Hora (opcional)</label><input id="hora" type="time" step="3600"></div>
+      <div class="completo"><label for="motivo">Motivo (opcional)</label><input id="motivo" placeholder="Vacaciones, congreso…"></div>
+      <div class="completo"><button class="boton principal">Bloquear</button></div>
+    </form>
+    <h2 style="margin-top:24px">Próximos bloqueos</h2>
+    <table class="tabla">
+      <thead><tr><th>Fecha</th><th>Hora</th><th>Motivo</th><th></th></tr></thead>
+      <tbody id="lista-bloqueos"></tbody>
+    </table>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/demo.js"></script>
+  <script src="../js/comun.js"></script>
+  <script src="../js/panel/sesion.js"></script>
+  <script src="../js/panel/bloqueos.js"></script>
+</body>
+</html>

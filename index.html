@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <!-- Datos básicos de la página -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dra. Ana María Benítez · Psicóloga clínica</title>
+  <meta name="description" content="Psicóloga clínica en Asunción. Atención presencial y virtual para adolescentes y adultos.">
+  <!-- Vista previa al compartir el enlace por WhatsApp o redes -->
+  <meta property="og:title" content="Dra. Ana María Benítez · Psicóloga clínica">
+  <meta property="og:description" content="Atención presencial y virtual para adolescentes y adultos. Agenda tu cita en línea.">
+  <meta property="og:image" content="img/doctora.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- MENÚ SUPERIOR (se repite igual en cada página pública) -->
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="index.html" data-nombre-doctora>Dra. Ana María Benítez</a>
+      <nav class="menu">
+        <a href="index.html" class="activo">Inicio</a>
+        <a href="psicologia.html">Psicología</a>
+        <span class="deshabilitado" title="Próximamente">Medicina y salud</span>
+        <span class="deshabilitado" title="Próximamente">Contacto</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="inicio">
+
+      <!-- COLUMNA IZQUIERDA: las dos tarjetas -->
+      <div class="columna">
+        <article class="tarjeta resaltada">
+          <h2>Psicología</h2>
+          <p class="gris">Atención y orientación psicológica para adolescentes y adultos, presencial o virtual.</p>
+          <div class="botones">
+            <a class="boton principal" href="citas.html">Agendar cita</a>
+            <a class="boton" href="psicologia.html">Ver más</a>
+          </div>
+        </article>
+
+        <article class="tarjeta proximamente">
+          <h2>Medicina y salud</h2>
+          <p>Divulgación y educación sanitaria.</p>
+          <span class="etiqueta gris">Próximamente</span>
+        </article>
+      </div>
+
+      <!-- COLUMNA DERECHA: biografía -->
+      <article class="tarjeta biografia">
+        <!-- Cambia "img/doctora.jpg" por la foto real (guárdala en la carpeta img) -->
+        <img class="foto" src="img/doctora.jpg" alt="Foto de la doctora">
+        <div>
+          <h1 data-nombre-doctora>Dra. Ana María Benítez</h1>
+          <div class="titulo">Psicóloga clínica</div>
+          <p class="frase">“Acompaño a adolescentes y adultos a manejar la ansiedad y fortalecer sus relaciones.”</p>
+          <p>Licenciada en Psicología con especialización en psicología clínica. Desde hace más de diez años acompaño a personas que atraviesan momentos de ansiedad, duelo o cambios importantes en su vida.</p>
+          <p>Trabajo con un enfoque cercano y basado en evidencia, adaptado a cada persona. Atiendo en mi consultorio de Asunción y también por videollamada.</p>
+          <a href="psicologia.html">Conoce más sobre mí →</a>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="pie">
+    <div class="contenedor">
+      <a data-whatsapp target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+      <span>Instagram · Facebook</span>
+      <a href="privacidad.html">Aviso de privacidad</a>
+      <span data-direccion></span>
+      <span>© <span data-anio></span></span>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS: primero Supabase, luego la configuración y lo común -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/comun.js"></script>
+</body>
+</html>

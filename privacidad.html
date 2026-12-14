@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviso de privacidad</title>
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="index.html" data-nombre-doctora>Dra. Ana María Benítez</a>
+      <nav class="menu">
+        <a href="index.html">Inicio</a>
+        <a href="psicologia.html">Psicología</a>
+        <span class="deshabilitado" title="Próximamente">Medicina y salud</span>
+        <span class="deshabilitado" title="Próximamente">Contacto</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <!-- TEXTO MODELO: revísalo con la doctora y, si es posible, con un abogado
+         antes de publicar la web. Cambia lo que no corresponda. -->
+    <article class="texto-legal">
+      <h1>Aviso de privacidad</h1>
+      <p class="gris">Última actualización: diciembre de 2026</p>
+
+      <p>En este sitio la <strong data-nombre-doctora>Dra. Ana María Benítez</strong> (en adelante, "la profesional")
+        recibe datos personales para agendar consultas y llevar la historia clínica de sus pacientes.
+        Aquí te contamos qué datos pedimos, para qué y qué derechos tienes, conforme a la
+        Ley N.º 7593/2025 de Protección de Datos Personales de la República del Paraguay.</p>
+
+      <h2>1. Qué datos pedimos</h2>
+      <ul>
+        <li>Datos de identificación y contacto: nombre, cédula de identidad, teléfono, correo, fecha de nacimiento y sexo.</li>
+        <li>Datos de salud: motivo de consulta, diagnóstico previo y quién te refirió, si decides contarlo.</li>
+        <li>Durante la atención, la profesional registra notas clínicas en tu historia.</li>
+      </ul>
+      <p>Los datos de salud son <strong>datos sensibles</strong>. Solo los pedimos porque son necesarios para atenderte.</p>
+
+      <h2>2. Para qué los usamos</h2>
+      <ul>
+        <li>Agendar, confirmar, recordar o reprogramar tu cita (por correo o WhatsApp).</li>
+        <li>Preparar la consulta y llevar tu historia clínica.</li>
+        <li>Cumplir las obligaciones legales y profesionales del ejercicio de la psicología.</li>
+      </ul>
+      <p>No usamos tus datos para publicidad y <strong>no los vendemos ni los compartimos</strong> con terceros,
+        salvo obligación legal o tu autorización expresa.</p>
+
+      <h2>3. Quién puede verlos</h2>
+      <p>Solo la profesional, desde un panel privado protegido con contraseña. Los datos se guardan
+        en servidores de proveedores tecnológicos contratados para alojar la web, con conexión cifrada (HTTPS)
+        y reglas de acceso que impiden que el público los vea.</p>
+
+      <h2>4. Cuánto tiempo los guardamos</h2>
+      <p>Los datos de las citas y la historia clínica se conservan el tiempo que exigen las normas
+        profesionales y sanitarias. Las solicitudes de cita rechazadas o canceladas pueden borrarse a pedido.</p>
+
+      <h2>5. Tus derechos</h2>
+      <p>Puedes pedir en cualquier momento:</p>
+      <ul>
+        <li><strong>Acceso</strong>: saber qué datos tuyos tenemos.</li>
+        <li><strong>Rectificación</strong>: corregir datos equivocados.</li>
+        <li><strong>Supresión</strong>: que se borren, cuando la ley lo permita.</li>
+        <li><strong>Oposición</strong> y <strong>retiro del consentimiento</strong>.</li>
+      </ul>
+      <p>Escríbenos por <a data-whatsapp target="_blank" rel="noopener">WhatsApp</a> o acércate al consultorio
+        (<span data-direccion></span>). Te responderemos lo antes posible.</p>
+
+      <h2>6. Consentimiento</h2>
+      <p>Al marcar la casilla "He leído y acepto el aviso de privacidad" al pedir una cita, nos das tu
+        consentimiento para tratar tus datos, incluidos los de salud, con los fines aquí descritos.</p>
+
+      <h2>7. Cambios</h2>
+      <p>Si cambiamos este aviso, publicaremos la nueva versión en esta página con su fecha.</p>
+    </article>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="pie">
+    <div class="contenedor">
+      <a data-whatsapp target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+      <span>Instagram · Facebook</span>
+      <a href="privacidad.html" class="activo">Aviso de privacidad</a>
+      <span data-direccion></span>
+      <span>© <span data-anio></span></span>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS: primero Supabase, luego la configuración y lo común -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/comun.js"></script>
+</body>
+</html>
