@@ -97,6 +97,8 @@ function pintarFraseDelDia() {
 
 // Ayuda: imagen de la publicación, o un recuadro de color si no tiene.
 function imagen(pub) {
+  // Las frases no llevan foto: mostramos unas comillas grandes
+  if (!pub.imagen_url && pub.tipo === "frase") return `<div class="imagen-entrada comillas">“</div>`;
   return pub.imagen_url
     ? `<img class="imagen-entrada" src="${escaparHTML(pub.imagen_url)}" alt="">`
     : `<div class="imagen-entrada"></div>`;

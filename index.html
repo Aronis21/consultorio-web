@@ -12,14 +12,17 @@
   <meta property="og:image" content="img/doctora.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" href="img/icono.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/estilos.css?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css?v=4">
 </head>
 <body>
 
   <!-- MENÚ SUPERIOR (se repite igual en cada página pública) -->
   <header class="cabecera">
     <div class="contenedor">
-      <a class="logo" href="index.html" data-nombre-doctora>Dra. Ana María Benítez</a>
+      <a class="logo" href="index.html"><span class="marca" aria-hidden="true">Ψ</span><span data-nombre-doctora>Dra. Ana María Benítez</span></a>
       <nav class="menu">
         <a href="index.html" class="activo">Inicio</a>
         <a href="psicologia.html">Psicología</a>
@@ -57,6 +60,11 @@
         <div>
           <h1 data-nombre-doctora>Dra. Ana María Benítez</h1>
           <div class="titulo">Psicóloga clínica</div>
+          <ul class="datos-bio">
+            <li>Adolescentes y adultos</li>
+            <li>Presencial en Asunción</li>
+            <li>Virtual por videollamada</li>
+          </ul>
           <p class="frase">“Acompaño a adolescentes y adultos a manejar la ansiedad y fortalecer sus relaciones.”</p>
           <p>Licenciada en Psicología con especialización en psicología clínica. Desde hace más de diez años acompaño a personas que atraviesan momentos de ansiedad, duelo o cambios importantes en su vida.</p>
           <p>Trabajo con un enfoque cercano y basado en evidencia, adaptado a cada persona. Atiendo en mi consultorio de Asunción y también por videollamada.</p>
@@ -64,6 +72,17 @@
         </div>
       </article>
 
+    </section>
+
+    <!-- CÓMO AGENDAR: tres pasos, iguales a los de la página de citas -->
+    <section class="como-agendar">
+      <h2>Agendar una cita toma dos minutos</h2>
+      <ol class="pasos-cita">
+        <li><strong>Elige la modalidad</strong><span>Presencial en el consultorio o virtual por videollamada.</span></li>
+        <li><strong>Elige día y hora</strong><span>El calendario muestra solo los horarios libres.</span></li>
+        <li><strong>Completa tus datos</strong><span>La doctora confirma la cita y te avisa por correo.</span></li>
+      </ol>
+      <a class="boton principal" href="citas.html">Ver horarios disponibles</a>
     </section>
   </main>
 
